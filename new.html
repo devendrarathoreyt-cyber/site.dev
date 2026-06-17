@@ -1,0 +1,147 @@
+import React from 'react';
+import { motion } from 'framer-motion';
+import { Phone, MapPin, Clock, Instagram, MessageCircle, Music, GlassWater, Utensils } from 'lucide-react';
+
+const QueensHub = () => {
+  return (
+    <div className="bg-black text-white font-sans selection:bg-gold selection:text-black">
+      
+      {/* 1. HERO SECTION */}
+      <section className="relative h-screen flex items-center justify-center overflow-hidden">
+        {/* Video or AI Image Overlay */}
+        <div className="absolute inset-0 bg-[url('https://images.unsplash.com/photo-1533174072545-7a4b6ad7a6c3?auto=format&fit=crop&q=80')] bg-cover bg-center">
+          <div className="absolute inset-0 bg-black/60 backdrop-blur-[2px]"></div>
+        </div>
+
+        <nav className="absolute top-0 w-full p-6 flex justify-between items-center z-50 backdrop-blur-md border-b border-white/10">
+          <h1 className="text-2xl font-serif font-bold tracking-widest text-gold">QUEEN'S HUB</h1>
+          <div className="hidden md:flex gap-8 text-sm uppercase tracking-widest">
+            <a href="#about" className="hover:text-gold transition">About</a>
+            <a href="#menu" className="hover:text-gold transition">Menu</a>
+            <a href="#gallery" className="hover:text-gold transition">Gallery</a>
+            <a href="#reserve" className="border border-gold px-4 py-2 text-gold hover:bg-gold hover:text-black transition">Book Table</a>
+          </div>
+        </nav>
+
+        <motion.div 
+          initial={{ opacity: 0, y: 30 }} 
+          animate={{ opacity: 1, y: 0 }} 
+          className="relative z-10 text-center px-4"
+        >
+          <h2 className="text-gold text-xl tracking-[0.5em] mb-4">LUXURY ROOFTOP & NIGHTCLUB</h2>
+          <h1 className="text-6xl md:text-8xl font-serif mb-6 italic">Experience Jaipur's <br/> <span className="text-transparent bg-clip-text bg-gradient-to-r from-gold to-white">Ultimate Nightlife</span></h1>
+          <div className="flex flex-wrap justify-center gap-4 mt-8">
+            <button className="bg-gold text-black px-8 py-4 font-bold rounded-full hover:scale-105 transition shadow-[0_0_20px_rgba(212,175,55,0.4)]">RESERVE A TABLE</button>
+            <button className="bg-white/10 backdrop-blur-md border border-white/20 px-8 py-4 font-bold rounded-full hover:bg-white/20 transition">VIEW MENU</button>
+          </div>
+        </motion.div>
+        
+        {/* Floating WhatsApp */}
+        <a href="https://wa.me/919672211188" className="fixed bottom-8 right-8 z-[100] bg-[#25D366] p-4 rounded-full shadow-lg hover:scale-110 transition">
+          <MessageCircle size={32} color="white" />
+        </a>
+      </section>
+
+      {/* 2. HIGHLIGHTS (Glassmorphism Cards) */}
+      <section className="py-20 bg-zinc-950">
+        <div className="max-w-7xl mx-auto px-6 grid grid-cols-2 md:grid-cols-4 gap-4">
+          {[
+            { icon: <Music />, label: "Live DJ" },
+            { icon: <GlassWater />, label: "Premium Bar" },
+            { icon: <Utensils />, label: "Multi-Cuisine" },
+            { icon: <MapPin />, label: "Rooftop View" }
+          ].map((item, i) => (
+            <div key={i} className="p-8 border border-white/5 bg-white/5 backdrop-blur-lg rounded-2xl text-center hover:border-gold/50 transition cursor-default group">
+              <div className="text-gold mb-4 flex justify-center group-hover:scale-110 transition">{item.icon}</div>
+              <p className="uppercase tracking-widest text-xs">{item.label}</p>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      {/* 3. ABOUT SECTION */}
+      <section id="about" className="py-24 px-6 max-w-5xl mx-auto text-center">
+        <h3 className="text-gold tracking-widest mb-4">THE DESTINATION</h3>
+        <p className="text-3xl md:text-5xl font-serif leading-tight">
+          Queen's Hub is a modern rooftop destination in Jaipur offering a perfect combination of delicious cuisine, handcrafted drinks, and unforgettable nightlife.
+        </p>
+        <div className="mt-12 grid grid-cols-2 md:grid-cols-3 gap-6 text-zinc-400">
+           <span>✓ Dine-in</span> <span>✓ Takeaway</span> <span>✓ Reservations</span>
+           <span>✓ Groups Welcome</span> <span>✓ Table Service</span> <span>✓ Delivery</span>
+        </div>
+      </section>
+
+      {/* 4. MENU SECTION (Stylish Layout) */}
+      <section id="menu" className="py-20 bg-black">
+        <div className="max-w-7xl mx-auto px-6">
+          <h2 className="text-4xl font-serif text-center mb-16 underline decoration-gold underline-offset-8">Signature Selection</h2>
+          <div className="grid md:grid-cols-2 gap-12">
+            {/* Menu Category */}
+            <div className="space-y-8">
+              <h4 className="text-gold text-2xl font-serif italic border-b border-gold/20 pb-2">Small Plates</h4>
+              <div className="flex justify-between items-end border-b border-white/10 pb-4 group cursor-pointer">
+                <div>
+                  <h5 className="text-xl group-hover:text-gold transition">Truffle Mushroom Galouti</h5>
+                  <p className="text-sm text-zinc-500 italic">Melt-in-mouth kebabs with gold leaf garnish</p>
+                </div>
+                <span className="text-gold">₹545</span>
+              </div>
+              {/* Add more items here */}
+            </div>
+            
+            <div className="space-y-8">
+              <h4 className="text-gold text-2xl font-serif italic border-b border-gold/20 pb-2">Craft Cocktails</h4>
+              <div className="flex justify-between items-end border-b border-white/10 pb-4 group cursor-pointer">
+                <div>
+                  <h5 className="text-xl group-hover:text-gold transition">The Queen's Nectar</h5>
+                  <p className="text-sm text-zinc-500 italic">Gin, Elderflower, Sparkling Wine & Berry Dust</p>
+                </div>
+                <span className="text-gold">₹850</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* 5. RESERVATION FORM */}
+      <section id="reserve" className="py-20 bg-zinc-950">
+        <div className="max-w-4xl mx-auto px-6 bg-white/5 p-12 rounded-3xl border border-white/10">
+          <h2 className="text-4xl font-serif text-center mb-8">Secure Your Table</h2>
+          <form className="grid md:grid-cols-2 gap-6">
+            <input type="text" placeholder="Your Name" className="bg-transparent border-b border-white/20 p-4 focus:border-gold outline-none transition" />
+            <input type="tel" placeholder="Phone Number" className="bg-transparent border-b border-white/20 p-4 focus:border-gold outline-none transition" />
+            <input type="number" placeholder="Number of Guests" className="bg-transparent border-b border-white/20 p-4 focus:border-gold outline-none transition" />
+            <input type="date" className="bg-transparent border-b border-white/20 p-4 focus:border-gold outline-none transition" />
+            <textarea placeholder="Special Requests" className="md:col-span-2 bg-transparent border-b border-white/20 p-4 focus:border-gold outline-none transition"></textarea>
+            <button className="md:col-span-2 bg-gold text-black font-bold py-4 rounded-lg mt-4 uppercase tracking-widest">Confirm Booking</button>
+          </form>
+        </div>
+      </section>
+
+      {/* 6. CONTACT & MAP */}
+      <footer className="py-20 border-t border-white/10">
+        <div className="max-w-7xl mx-auto px-6 grid md:grid-cols-3 gap-12">
+          <div>
+            <h3 className="text-gold font-serif text-2xl mb-6">Queen's Hub</h3>
+            <p className="text-zinc-400 leading-relaxed">
+              Haldiya Heights, 39, Girdhar Marg,<br/>
+              Siddharth Nagar, Sector 9, Malviya Nagar,<br/>
+              Jaipur, Rajasthan 302017
+            </p>
+          </div>
+          <div>
+            <h4 className="font-bold mb-6 uppercase tracking-widest">Opening Hours</h4>
+            <div className="flex items-center gap-4 text-zinc-400 mb-2"><Clock size={16}/> 12:00 PM - 12:00 AM</div>
+            <div className="flex items-center gap-4 text-zinc-400"><Phone size={16}/> +91 9672211188</div>
+          </div>
+          <div className="h-48 bg-zinc-900 rounded-xl overflow-hidden grayscale hover:grayscale-0 transition duration-700">
+             {/* Embed Google Maps Iframe Here */}
+             <div className="w-full h-full flex items-center justify-center text-zinc-500">Google Maps Integration</div>
+          </div>
+        </div>
+      </footer>
+    </div>
+  );
+};
+
+export default QueensHub;
